@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sutli Bomb – Diwali Treasure Hunt</title>
+<style>
+  @keyframes floatSparkles {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+  }
+  @keyframes flicker {
+    from { transform: translateX(-50%) scaleY(1); opacity: 1; }
+    to { transform: translateX(-50%) scaleY(0.8); opacity: 0.8; }
+  }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle, #fff3e0, #ffb74d);
+    color: #3e2723;
+    text-align: center;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 1rem;
+  }
+  .container {
+    background: rgba(255,255,255,0.9);
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+    z-index: 2;
+  }
+  input, button {
+    width: 100%;
+    font-size: 1rem;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    margin-top: 10px;
+  }
+  button {
+    background-color: #ff9800;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: background .3s, transform .2s;
+  }
+  button:hover { background-color: #e68900; transform: scale(1.05); }
+  .clue {
+    opacity: 0; transform: scale(0.8);
+    transition: opacity 1s, transform 1s;
+    margin-top: 20px; font-size: 1.2em;
+  }
+  .show { opacity: 1; transform: scale(1); }
+  .sparkle {
+    position: absolute;
+    width: 6px; height: 6px;
+    background: radial-gradient(circle,#fff176,#f57f17);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: floatSparkles 3s linear infinite;
+    z-index: 1;
+  }
+  .diya {
+    position: absolute; bottom: 0;
+    width: 60px; height: 60px;
+    background: radial-gradient(circle at top,#ffb74d 0%,#e65100 70%);
+    border-radius: 50% 50% 10% 10%;
+    box-shadow: 0 -5px 15px rgba(255,193,7,0.8);
+  }
+  .flame {
+    position: absolute; top: -20px; left: 50%;
+    transform: translateX(-50%);
+    width: 14px; height: 25px;
+    background: radial-gradient(circle at 50% 80%,#fff176,#ff6f00);
+    border-radius: 50% 50% 20% 20%;
+    animation: flicker 1s infinite alternate ease-in-out;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>💣 Team Sutli Bomb 💣</h2>
+  <p>Enter your password to reveal the next clue!</p>
+  <input type="text" id="teamCode" placeholder="Enter password" />
+  <button onclick="showClue()">Reveal</button>
+  <div id="clue" class="clue"></div>
+</div>
+
+<div class="diya" style="left:25%;"><div class="flame"></div></div>
+<div class="diya" style="right:25%;"><div class="flame"></div></div>
+
+<script>
+const clues = [
+  "Mere pass maa hai - Deewar",
+  "Basanti in kutto ke samne mat naachna",
+  "Meher naam toh suna hoga..",
+  "Kitne aadmi the! (Hint - ask every aadmi in the house)",
+  "Blue eyes hypnotise teri lagdi hain menu...",
+  "Har ek minute ki value samjho...",
+  "Chotte pandit tum paani se door rehna.",
+  "Ice cream khaaungi kashmir jaaungii",
+  "Tumne kabhi shakal dekhi hai apni???",
+  "Mera joota hai Japani fir bhi dil hai Hindustani",
+  "Oonchi hai building lift teri band hai?",
+  "Coca colaa tuuu 🎵",
+  "Akhiyon se goli maare",
+  "Ja simran jaa jeele apni zindagi",
+  "Pappa mujhe maar dalega agar unke gaadi ko hath laga yaa tohhh (Dhamaal)",
+  "Mea tumse ek level upar hu 😎"
+];
+
+const passwords = [
+  "Happy Diwali",
+  "maaDiwali23",
+  "tangoBasanti",
+  "meherMagic",
+  "gabbar3",
+  "blueBomb",
+  "timeKaHero",
+  "noPaani",
+  "sweetTrip",
+  "mirrorMirror",
+  "desiDil",
+  "liftBand",
+  "colaCrush",
+  "goliLove",
+  "dhamaalRide",
+  "finalBoss"
+];
+
+let current = 0;
+
+function createSparkles(){
+  for(let i=0;i<20;i++){
+    const s=document.createElement('div');
+    s.classList.add('sparkle');
+    s.style.left=Math.random()*100+'vw';
+    s.style.top=Math.random()*100+'vh';
+    s.style.animationDuration=2+Math.random()*2+'s';
+    s.style.animationDelay=Math.random()*2+'s';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),4000);
+  }
+}
+
+function showClue(){
+  const code=document.getElementById('teamCode').value.trim().toLowerCase();
+  const clueDiv=document.getElementById('clue');
+  const currentPass=passwords[current].toLowerCase();
+
+  if(code===currentPass){
+    clueDiv.textContent=clues[current];
+    clueDiv.classList.add('show');
+    createSparkles();
+    if(current<clues.length-1){
+      current++;
+      setTimeout(()=>{
+        document.getElementById('teamCode').value='';
+      },800);
+    }else{
+      alert("🎉 Happy Diwali! You found the final clue! 🪔");
+    }
+  }else{
+    clueDiv.textContent="🚫 Wrong password! Try again...";
+    clueDiv.classList.add('show');
+  }
+}
+</script>
+</body>
+</html>
